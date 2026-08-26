@@ -1,0 +1,125 @@
+.product-card-cta {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: var(--fs-small);
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  padding-bottom: 1px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.product-card-cta svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.product-card-cta:hover {
+  color: var(--color-caramel);
+  border-color: var(--color-caramel);
+}
+
+.product-card-cta.is-added {
+  color: var(--color-whatsapp);
+  border-color: var(--color-whatsapp);
+}
+
+#product-modal-cta.is-added {
+  background: var(--color-whatsapp);
+}
+
+#product-modal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+}
+
+#product-modal-cta svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Barra fixa do carrinho de seleção */
+.cart-bar {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-md);
+  transform: translate(-50%, 140%);
+  z-index: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-bg);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-base);
+  max-width: calc(100vw - var(--space-md) * 2);
+}
+
+.cart-bar[data-state="visible"] {
+  transform: translate(-50%, 0);
+}
+
+.cart-bar #cart-count {
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+.cart-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.cart-bar-actions .btn {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.cart-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 242, 232, 0.3);
+  background: transparent;
+  color: var(--color-bg);
+  flex-shrink: 0;
+}
+
+.cart-clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 640px) {
+  .cart-bar {
+    left: var(--space-sm);
+    right: var(--space-sm);
+    bottom: 84px;
+    transform: translateY(140%);
+    max-width: none;
+    justify-content: space-between;
+  }
+
+  .cart-bar[data-state="visible"] {
+    transform: translateY(0);
+  }
+
+  .cart-bar-actions .btn span {
+    display: none;
+  }
+}

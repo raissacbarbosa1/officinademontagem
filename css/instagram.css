@@ -1,0 +1,51 @@
+.instagram-section .section-heading {
+  margin-bottom: var(--space-md);
+}
+
+.instagram-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-3xs);
+  margin-bottom: var(--space-lg);
+}
+
+.instagram-gallery a {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.instagram-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base), opacity var(--transition-fast);
+}
+
+.instagram-gallery a:hover img {
+  transform: scale(1.08);
+}
+
+.instagram-gallery a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 18, 12, 0);
+  transition: background var(--transition-fast);
+}
+
+.instagram-gallery a:hover::after {
+  background: rgba(24, 18, 12, 0.15);
+}
+
+.instagram-cta {
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .instagram-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
